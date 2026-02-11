@@ -1,0 +1,987 @@
+{
+  "licenseKey": "YOUR_PRODUCT_LICENSE_KEY",
+  "bot": {
+    "token": "YOUR_BOT_TOKEN",
+    "clientId": "YOUR_CLIENT_ID",
+    "clientSecret": "YOUR_CLIENT_SECRET"
+  },
+  
+  "oauth": {
+    "redirectUri": "http://localhost:3000/callback",
+    "scope": "identify guilds email guilds.join"
+  },
+  
+  "verification": {
+    "mode": "oauth_only",
+    "guildId": "YOUR_SERVER_ID",
+    "channelId": "YOUR_CHANNEL_ID",
+    "verifiedRoleId": ["YOUR_VERIFIED_ROLE_ID", "ANOTHER_VERIFIED_ROLE_ID"],
+    "messageId": null,
+    "emailVerification": {
+      "enabled": true,
+      "requireVerifiedEmail": true
+    },
+    "ageRestriction": {
+      "enabled": true,
+      "minAccountAgeDays": 30
+    }
+  },
+  
+  "verificationForm": {
+    "questions": [
+      {
+        "id": "age",
+        "type": "number",
+        "label": "How old are you?",
+        "placeholder": "Enter your age",
+        "required": true
+      },
+      {
+        "id": "reason",
+        "type": "textarea",
+        "label": "Why do you want to join our server?",
+        "placeholder": "Tell us your motivation...",
+        "required": true
+      },
+      {
+        "id": "experience",
+        "type": "text",
+        "label": "Do you have any relevant experience?",
+        "placeholder": "Optional - share your experience",
+        "required": false
+      },
+      {
+        "id": "invite_source",
+        "type": "text",
+        "label": "How did you find our server?",
+        "placeholder": "e.g., Friend, Discord directory, etc.",
+        "required": false
+      },
+      {
+        "id": "identity_verification",
+        "type": "fileupload",
+        "label": "Upload verification documents",
+        "required": true,
+        "acceptedFileTypes": ["image/png", "image/jpeg", "image/jpg", "application/pdf"],
+        "maxFiles": 2,
+        "maxFileSize": 5242880,
+        "description": "Upload ID or verification documents (PNG, JPEG, PDF - Max 5MB)"
+      },
+      {
+        "id": "interests",
+        "type": "multichoice",
+        "label": "What are your interests? (Select all that apply)",
+        "placeholder": "Choose one or more",
+        "required": false,
+        "multiple": true,
+        "options": [
+          { "label": "Gaming", "value": "gaming" },
+          { "label": "Programming", "value": "coding" },
+          { "label": "Music", "value": "music" },
+          { "label": "Art & Design", "value": "art" },
+          { "label": "Sports", "value": "sports" }
+        ]
+      },
+      {
+        "id": "discord_experience",
+        "type": "singlechoice",
+        "label": "Discord Experience Level",
+        "placeholder": "Select your experience level",
+        "required": true,
+        "multiple": false,
+        "options": [
+          { "label": "New to Discord", "value": "beginner" },
+          { "label": "Familiar with Discord", "value": "intermediate" },
+          { "label": "Advanced User", "value": "advanced" },
+          { "label": "Expert/Developer", "value": "expert" }
+        ]
+      },
+      {
+        "id": "additional_files",
+        "type": "fileupload",
+        "label": "Additional documents (optional)",
+        "required": false,
+        "acceptedFileTypes": ["image/*", "application/pdf", "application/zip", "application/x-zip-compressed", "application/x-rar-compressed"],
+        "maxFiles": 5,
+        "maxFileSize": 10485760,
+        "description": "Upload any additional files - Images, PDFs, ZIP, RAR (Max 10MB)"
+      }
+    ],
+    "review": {
+      "channelId": "YOUR_REVIEW_CHANNEL_ID",
+      "embedColor": "#3b82f6",
+      "embedTitle": "📝 New Verification Application",
+      "embedDescription": "Application from **{username}**",
+      "approveButtonLabel": "✅ Approve",
+      "rejectButtonLabel": "❌ Reject"
+    },
+    "messages": {
+      "approved": "✅ **Verification Approved!**\n\nYour application has been approved. You now have access to the server!\n\nWelcome to our community! 🎉",
+      "rejected": "❌ **Verification Rejected**\n\nYour application has been rejected. If you believe this was a mistake or have questions, please contact a moderator.\n\nReason: Your application did not meet our requirements."
+    }
+  },
+  
+  "blacklist": {
+    "users": [
+      {
+        "id": "123456789012345678",
+        "reason": "Spammer - banned from community",
+        "addedBy": "Admin",
+        "addedAt": "2024-01-15"
+      }
+    ],
+    
+    "guilds": [
+      {
+        "id": "111222333444555666",
+        "name": "Known Scam Server"
+      }
+    ],
+    
+    "keywords": [
+      {
+        "keyword": "cheating",
+        "reason": "Server promotes cheating activities"
+      },
+      {
+        "keyword": "scamming",
+        "reason": "Server promotes scamming activities"
+      },
+      {
+        "keyword": "hack",
+        "reason": "Server promotes hacking activities"
+      },
+      {
+        "keyword": "cheat",
+        "reason": "Server promotes cheating"
+      },
+      {
+        "keyword": "scam",
+        "reason": "Server promotes scams"
+      },
+      {
+        "keyword": "stolen",
+        "reason": "Server deals with stolen content"
+      },
+      {
+        "keyword": "cracked",
+        "reason": "Server promotes piracy/cracked software"
+      },
+      {
+        "keyword": "exploit",
+        "reason": "Server promotes exploits"
+      },
+      {
+        "keyword": "fraud",
+        "reason": "Server promotes fraudulent activities"
+      },
+      {
+        "keyword": "spam",
+        "reason": "Server is known for spamming"
+      }
+    ]
+  },
+
+  "antiProxy": {
+    "enabled": true,
+    "blockVpn": true,
+    "blockProxy": true,
+    "blockTor": true,
+    "blockHosting": false,
+    "allowWhitelisted": true,
+    "whitelistedIPs": [
+      "123.456.789.012"
+    ]
+  },
+  
+  "logging": {
+    "enabled": true,
+    "channelId": "YOUR_LOG_CHANNEL_ID",
+    
+    "success": {
+      "enabled": true,
+      "embedColor": "#22c55e",
+      "embedTitle": "✅ Verification Successful",
+      "embedDescription": "**User:** {userTag} ({userId})\n**Status:** Successfully verified and role assigned",
+      "showThumbnail": true,
+      "footer": "Verification System • Success",
+      "fields": {
+        "username": {
+          "enabled": true,
+          "name": "👤 Username",
+          "inline": true
+        },
+        "userId": {
+          "enabled": true,
+          "name": "🆔 User ID",
+          "inline": true
+        },
+        "ipAddress": {
+          "enabled": true,
+          "name": "🌐 IP Address",
+          "inline": true
+        },
+        "emailVerified": {
+          "enabled": true,
+          "name": "📧 Email Verified",
+          "inline": true,
+          "textYes": "✅ Yes",
+          "textNo": "❌ No"
+        },
+        "accountCreated": {
+          "enabled": true,
+          "name": "📅 Account Created",
+          "inline": true
+        },
+        "accountAge": {
+          "enabled": true,
+          "name": "⏱️ Account Age",
+          "inline": true,
+          "format": "{days} days"
+        },
+        "totalServers": {
+          "enabled": true,
+          "name": "🌍 Total Servers",
+          "inline": true
+        },
+        "nickname": {
+          "enabled": true,
+          "name": "🎭 Nickname",
+          "inline": true,
+          "textNone": "None"
+        },
+        "joinedServer": {
+          "enabled": true,
+          "name": "📅 Joined Server",
+          "inline": true
+        },
+        "roleAssigned": {
+          "enabled": true,
+          "name": "✅ Role Assigned",
+          "inline": true
+        },
+        "topServers": {
+          "enabled": true,
+          "name": "🏆 Top Servers",
+          "inline": false,
+          "maxServers": 5,
+          "format": "• {name} ({members} members)",
+          "textNotAvailable": "Not available"
+        },
+        "verificationTime": {
+          "enabled": true,
+          "name": "⏰ Verification Time",
+          "inline": false
+        }
+      }
+    },
+    
+    "blocked": {
+      "enabled": true,
+      "embedColor": "#ef4444",
+      "embedTitle": "🚫 Verification Blocked",
+      "embedDescription": "**User:** {userTag} ({userId})",
+      "showThumbnail": true,
+      "footer": "Verification System • Blocked",
+      "fields": {
+        "username": {
+          "enabled": true,
+          "name": "👤 Username",
+          "inline": true
+        },
+        "userId": {
+          "enabled": true,
+          "name": "🆔 User ID",
+          "inline": true
+        },
+        "ipAddress": {
+          "enabled": true,
+          "name": "🌐 IP Address",
+          "inline": true
+        },
+        "accountCreated": {
+          "enabled": true,
+          "name": "📅 Account Created",
+          "inline": true
+        },
+        "accountAge": {
+          "enabled": true,
+          "name": "⏱️ Account Age",
+          "inline": true,
+          "format": "{days} days"
+        },
+        "totalServers": {
+          "enabled": true,
+          "name": "🌍 Total Servers",
+          "inline": true
+        },
+        "attemptTime": {
+          "enabled": true,
+          "name": "⏰ Attempt Time",
+          "inline": false
+        }
+      },
+      "blockReasons": {
+        "userBlacklist": {
+          "enabled": true,
+          "name": "🚫 User Blacklisted",
+          "format": "**Reason:** {reason}"
+        },
+        "guildBlacklist": {
+          "enabled": true,
+          "name": "⛔ Blacklisted Servers (ID Match)",
+          "format": "• {name}",
+          "showCount": true,
+          "countFormat": "({count} server(s))"
+        },
+        "keywordBlacklist": {
+          "enabled": true,
+          "name": "🔍 Banned Keywords Detected",
+          "format": "• **\"{keyword}\"** found in \"{serverName}\"",
+          "showReason": true,
+          "reasonFormat": "  └─ {reason}",
+          "showCount": true,
+          "countFormat": "({count} match(es) found)"
+        }
+      }
+    },
+
+    "ageRestriction": {
+      "enabled": true,
+      "embedColor": "#fb923c",
+      "embedTitle": "⏳ Verification Blocked - Age Restriction",
+      "embedDescription": "**User:** {userTag} ({userId})\n**Reason:** Account age below minimum requirement",
+      "showThumbnail": true,
+      "footer": "Verification System • Age Restriction",
+      "fields": {
+        "username": {
+          "enabled": true,
+          "name": "👤 Username",
+          "inline": true
+        },
+        "userId": {
+          "enabled": true,
+          "name": "🆔 User ID",
+          "inline": true
+        },
+        "ipAddress": {
+          "enabled": true,
+          "name": "🌐 IP Address",
+          "inline": true
+        },
+        "accountCreated": {
+          "enabled": true,
+          "name": "📅 Account Created",
+          "inline": true
+        },
+        "accountAge": {
+          "enabled": true,
+          "name": "⏱️ Account Age",
+          "inline": true,
+          "format": "{days} days"
+        },
+        "requiredAge": {
+          "enabled": true,
+          "name": "✅ Required Age",
+          "inline": true,
+          "format": "{days} days"
+        },
+        "daysRemaining": {
+          "enabled": true,
+          "name": "⏰ Days Remaining",
+          "inline": true,
+          "format": "{days} days"
+        },
+        "canVerifyDate": {
+          "enabled": true,
+          "name": "📅 Can Verify After",
+          "inline": true
+        },
+        "totalServers": {
+          "enabled": true,
+          "name": "🌍 Total Servers",
+          "inline": true
+        },
+        "emailVerified": {
+          "enabled": true,
+          "name": "📧 Email Verified",
+          "inline": true,
+          "textYes": "✅ Yes",
+          "textNo": "❌ No"
+        },
+        "attemptTime": {
+          "enabled": true,
+          "name": "⏰ Attempt Time",
+          "inline": false
+        }
+      }
+    },
+
+    "emailNotVerified": {
+      "enabled": true,
+      "embedColor": "#fb923c",
+      "embedTitle": "📧 Verification Blocked - Email Not Verified",
+      "embedDescription": "**User:** {userTag} ({userId})\n**Reason:** Discord email not verified",
+      "showThumbnail": true,
+      "footer": "Verification System • Email Verification",
+      "fields": {
+        "username": {
+          "enabled": true,
+          "name": "👤 Username",
+          "inline": true
+        },
+        "userId": {
+          "enabled": true,
+          "name": "🆔 User ID",
+          "inline": true
+        },
+        "ipAddress": {
+          "enabled": true,
+          "name": "🌐 IP Address",
+          "inline": true
+        },
+        "accountCreated": {
+          "enabled": true,
+          "name": "📅 Account Created",
+          "inline": true
+        },
+        "accountAge": {
+          "enabled": true,
+          "name": "⏱️ Account Age",
+          "inline": true,
+          "format": "{days} days"
+        },
+        "emailStatus": {
+          "enabled": true,
+          "name": "📧 Email Status",
+          "inline": true
+        },
+        "totalServers": {
+          "enabled": true,
+          "name": "🌍 Total Servers",
+          "inline": true
+        },
+        "attemptTime": {
+          "enabled": true,
+          "name": "⏰ Attempt Time",
+          "inline": false
+        }
+      }
+    },
+
+    "proxyBlocked": {
+      "enabled": true,
+      "embedColor": "#f59e0b",
+      "embedTitle": "🛡️ Verification Blocked - VPN/Proxy Detected",
+      "embedDescription": "**User:** {userTag} ({userId})\n**Reason:** VPN/Proxy connection detected",
+      "showThumbnail": true,
+      "footer": "Verification System • Proxy Detection",
+      "fields": {
+        "username": {
+          "enabled": true,
+          "name": "👤 Username",
+          "inline": true
+        },
+        "userId": {
+          "enabled": true,
+          "name": "🆔 User ID",
+          "inline": true
+        },
+        "ipAddress": {
+          "enabled": true,
+          "name": "🌐 IP Address",
+          "inline": true
+        },
+        "proxyType": {
+          "enabled": true,
+          "name": "🔍 Detection Type",
+          "inline": true
+        },
+        "country": {
+          "enabled": true,
+          "name": "🌍 Country",
+          "inline": true
+        },
+        "isp": {
+          "enabled": true,
+          "name": "📡 ISP",
+          "inline": true
+        },
+        "attemptTime": {
+          "enabled": true,
+          "name": "⏰ Attempt Time",
+          "inline": false
+        }
+      }
+    },
+    
+    "error": {
+      "enabled": true,
+      "embedColor": "#ef4444",
+      "embedTitle": "⚠️ Verification Error",
+      "embedDescription": "**User ID:** {userId}\n**Error:** {errorMessage}",
+      "showThumbnail": false,
+      "footer": "Verification System • Error",
+      "fields": {
+        "userId": {
+          "enabled": true,
+          "name": "🆔 User ID",
+          "inline": true,
+          "textUnknown": "Unknown"
+        },
+        "errorTime": {
+          "enabled": true,
+          "name": "⏰ Error Time",
+          "inline": true
+        },
+        "errorDetails": {
+          "enabled": true,
+          "name": "📝 Error Details",
+          "inline": false,
+          "maxLength": 1000
+        }
+      }
+    }
+  },
+  
+  "activity": {
+    "name": "Verification System",
+    "type": "Watching",
+    "status": "online",
+    "url": ""
+  },
+
+  "pullCommand": {
+    "noServerFound": "Server not found!",
+    "noTokensFound": "No verified users with tokens found in database.",
+    "allUsersPresent": "All verified users are currently on the server!",
+    
+    "bulkPull": {
+      "starting": "Starting bulk pull...\n\n**Target:** {totalToPull} user(s)\n**Rate Limit:** ~1 user per second\n\nThis may take a while...",
+      "progress": "Progress: {current}/{total}\n\nSuccess: {successCount}\nFailed: {failedCount}",
+      "embedTitle": "Bulk Pull Complete",
+      "embedDescription": "Attempted to pull **{totalToPull}** user(s)",
+      "fieldSuccessful": "Successful",
+      "fieldFailed": "Failed",
+      "fieldSuccessRate": "Success Rate",
+      "fieldSuccessList": "Successfully Pulled ({count})",
+      "andMore": "...and {count} more",
+      "fieldFailedList": "Failed ({count})",
+      "failedItemFormat": "- {username} - {reason}"
+    },
+    
+    "specificUser": {
+      "alreadyOnServer": "User <@{userId}> is already on the server.",
+      "notFoundOrNoToken": "User ID `{userId}` not found or has no valid token.\n\nUser must verify first to generate a token.",
+      "oauthRevoked": "OAuth access revoked!\n\n**{username}** has revoked OAuth access or the refresh token is invalid.\n\nUser needs to verify again to restore access.",
+      "tokenError": "Failed to get valid token: {error}\n\nUser may need to verify again.",
+      "success": "Success!\n\n**{username}** (`{userId}`) has been pulled back to the server!\n\nVerified roles assigned automatically\nOriginal verification: {days} day(s) ago",
+      "alreadyPresent": "User **{username}** is already on the server.",
+      "rateLimit": "Rate limit reached!\n\nPlease wait **{seconds} seconds** before trying again.\n\nDiscord allows max 10 pulls per 10 seconds.",
+      "userBanned": "User is banned from this server!\n\nCannot pull **{username}**.\n\nUnban the user first.",
+      "permissionDenied": "Permission denied.\n\nBot lacks permission to add members.\n\nCheck bot permissions.",
+      "invalidToken": "Invalid OAuth token!\n\nThe access token is invalid.\n\nUser needs to verify again.",
+      "generalError": "Failed to pull user.\n\n**Status:** {status}",
+      "errorWithMessage": "\n**Error:** {message}",
+      "invalidTokenHint": "\n\nInvalid OAuth token. User needs to verify again.",
+      "userNotExistHint": "\n\nUser doesn't exist.",
+      "catchError": "Error pulling user: {error}"
+    },
+    
+    "listView": {
+      "embedTitle": "Verified Users Not On Server",
+      "embedDescription": "Found **{count}** verified user(s) who can be pulled back.\n\n**Rate Limit:** Max 10 pulls per 10 seconds\n**Tokens auto-refresh** - no expiration!",
+      "embedFooter": "Use /pull all:True to pull all users",
+      "userItemFormat": "{index}. **{username}**\n   ID: `{userId}`\n   {status} - Verified {days}d ago",
+      "statusReady": "Ready",
+      "statusNoRefresh": "No refresh token",
+      "fieldUsers": "Users (showing {showing} of {total})",
+      "fieldUsersEmpty": "None",
+      "noteTitle": "Note",
+      "noteMessage": "Only showing first 25 users. Total: {total}",
+      "statisticsTitle": "Statistics",
+      "statisticsContent": "Ready to pull: {ready}\nMissing refresh token: {missing}\n\nTokens with refresh capability never expire!",
+      "quickActionsTitle": "Quick Actions",
+      "quickActionsContent": "- `/pull all:True` - Pull all users\n- `/pull all:True limit:5` - Pull first 5 users\n- `/pull user_id:<ID>` - Pull specific user"
+    },
+    
+    "errors": {
+      "general": "An error occurred: {error}"
+    }
+  },
+  
+  "embeds": {
+    "colors": {
+      "accent": "#9333ea",
+      "success": "#22c55e",
+      "error": "#ef4444"
+    },
+    "container": {
+      "header": {
+        "title": "🛡️ Verification",
+        "description": "Click the button below to verify yourself and gain access to the server.\n\n**Note:** You'll be redirected to Discord's secure authorization page to confirm your account information for verification.",
+        "thumbnail": "https://cdn.discordapp.com/icons/YOUR_SERVER_ID/SERVER_ICON.png"
+      },
+      "sections": {
+        "dataCollection": {
+          "title": "👁️ What will be retrieved?",
+          "content": "• Your Discord username, ID, and avatar\n• Your account creation date and age\n• Your joined Discord servers (used only for blacklist checks)\n• Your Discord email (only used temporarily for verification, not stored)"
+        },
+        "privacy": {
+          "title": "🔒 Privacy",
+          "content": "Your data is only used for verification and may appear in temporary Discord logs. No personal data is permanently stored or shared."
+        },
+        "action": {
+          "title": "✅ Ready to verify?",
+          "content": "Click the button to start the verification process.",
+          "button": {
+            "label": "Verify",
+            "emoji": "✅"
+          }
+        }
+      },
+      "footer": "Verification System • Your data will not be stored"
+    },
+    "buttonResponse": {
+      "title": "🔗 **Click the link to verify:**",
+      "linkLine": "{url}",
+      "timeoutLine": "⏱️ The link is valid for {minutes} minutes.",
+      "warningLine": "⚠️ **Important:** You'll be redirected to Discord's secure authorization page to confirm your account information for verification.",
+      "separator": ""
+    }
+  },
+  
+  "webserver": {
+    "port": 3000,
+    "sessionSecret": "YOUR_RANDOM_SECRET_KEY_AT_LEAST_32_CHARACTERS_LONG",
+    "sessionTimeout": 600000
+  },
+  
+  "webPages": {
+    "footer": "Powered by PurpleService • Verification System v2.0",
+    "favicon": "/favicon.ico",
+    "theme": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "backgroundColor": "#0a0e27",
+      "backgroundImage": "radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 50%)",
+      "overlayPattern": "repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, transparent 1px, transparent 40px), repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, transparent 1px, transparent 40px)",
+      "textColor": "#e2e8f0",
+      
+      "cardBackground": "linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%)",
+      "blurAmount": "20px",
+      "borderRadius": "24px",
+      "cardPadding": "48px",
+      "maxWidth": "650px",
+      "boxShadow": "0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05)",
+      "borderWidth": "1px",
+      "borderColor": "rgba(139, 92, 246, 0.2)",
+      "enableAnimations": true,
+      
+      "iconSize": "100px",
+      "iconBackground": "linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%)",
+      "iconBorderRadius": "24px",
+      "iconFontSize": "48px",
+      "iconBorderColor": "rgba(139, 92, 246, 0.3)",
+      "logoMargin": "40px",
+      
+      "h1Size": "36px",
+      "h1Weight": "700",
+      "h1Gradient": "linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%)",
+      "h2Size": "20px",
+      "h2Color": "#c4b5fd",
+      "h3Size": "18px",
+      "h3Color": "#a78bfa",
+      "subtitleSize": "17px",
+      "subtitleColor": "#94a3b8",
+      
+      "infoBoxBackground": "linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(167, 139, 250, 0.05) 100%)",
+      "infoBoxRadius": "16px",
+      "infoBoxPadding": "24px",
+      "infoBoxBorder": "rgba(139, 92, 246, 0.2)",
+      "infoBoxHoverBorder": "rgba(139, 92, 246, 0.4)",
+      "listItemColor": "#cbd5e1",
+      "checkmarkColor": "#8b5cf6",
+      "paragraphColor": "#cbd5e1",
+      
+      "warningBackground": "linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%)",
+      "warningBorder": "rgba(239, 68, 68, 0.4)",
+      "warningRadius": "16px",
+      "warningPadding": "20px",
+      "warningTitleColor": "#fca5a5",
+      "warningTextColor": "#fecaca",
+      
+      "footerBorder": "rgba(139, 92, 246, 0.2)",
+      "footerSize": "13px",
+      "footerColor": "#94a3b8",
+      
+      "inputPadding": "14px 16px",
+      "inputRadius": "12px",
+      "inputBorder": "rgba(139, 92, 246, 0.3)",
+      "inputBackground": "rgba(15, 23, 42, 0.6)",
+      "inputColor": "#e2e8f0",
+      "inputFocusBorder": "rgba(139, 92, 246, 0.6)",
+      "inputFocusBackground": "rgba(15, 23, 42, 0.8)",
+      "inputFocusShadow": "rgba(139, 92, 246, 0.2)",
+      "placeholderColor": "rgba(148, 163, 184, 0.6)",
+      "labelColor": "#c4b5fd",
+      
+      "buttonPadding": "16px",
+      "buttonRadius": "12px",
+      "buttonBackground": "linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)",
+      "buttonHoverBackground": "linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)",
+      "buttonSize": "16px",
+      
+      "noteBackground": "linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.1) 100%)",
+      "noteBorder": "rgba(59, 130, 246, 0.4)",
+      "noteRadius": "12px",
+      "notePadding": "16px",
+      "noteColor": "#93c5fd",
+      
+      "statusPadding": "60px 40px",
+      "statusIconSize": "120px",
+      "statusH1Size": "34px",
+      "statusTextSize": "17px",
+      "statusTextColor": "#cbd5e1",
+      "smallTextColor": "#94a3b8",
+      
+      "successBodyBackground": "#0a0e27",
+      "successBackgroundImage": "radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.1) 0%, transparent 50%)",
+      "successCardBackground": "linear-gradient(135deg, rgba(6, 78, 59, 0.4) 0%, rgba(6, 78, 59, 0.5) 100%)",
+      "successBorderColor": "rgba(16, 185, 129, 0.3)",
+      "successIconBackground": "linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.2) 100%)",
+      "successIconBorder": "rgba(16, 185, 129, 0.5)",
+      "successH1Gradient": "linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #059669 100%)",
+      "successTextColor": "#d1fae5",
+      "successSmallText": "#a7f3d0",
+      
+      "errorBodyBackground": "#0a0e27",
+      "errorBackgroundImage": "radial-gradient(circle at 20% 50%, rgba(239, 68, 68, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.1) 0%, transparent 50%)",
+      "errorCardBackground": "linear-gradient(135deg, rgba(127, 29, 29, 0.4) 0%, rgba(127, 29, 29, 0.5) 100%)",
+      "errorBorderColor": "rgba(239, 68, 68, 0.3)",
+      "errorIconBackground": "linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%)",
+      "errorIconBorder": "rgba(239, 68, 68, 0.5)",
+      "errorH1Gradient": "linear-gradient(135deg, #fca5a5 0%, #ef4444 50%, #dc2626 100%)",
+      "errorTextColor": "#fecaca",
+      "errorInfoColor": "#fca5a5",
+      
+      "infoIconBackground": "linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.2) 100%)",
+      "infoIconBorder": "rgba(59, 130, 246, 0.4)",
+      
+      "blockedServersBackground": "rgba(0, 0, 0, 0.4)",
+      "blockedServersRadius": "16px",
+      "blockedServersPadding": "24px",
+      "blockedServersBorder": "rgba(239, 68, 68, 0.3)",
+      "blockedServersTitle": "#fca5a5",
+      "blockedServerItemPadding": "12px 16px",
+      "blockedServerItemBackground": "rgba(239, 68, 68, 0.15)",
+      "blockedServerItemRadius": "10px",
+      "blockedServerItemBorder": "#ef4444",
+      "blockedServerItemColor": "#fecaca",
+
+      "ageBlockedBodyBackground": "#0a0e27",
+      "ageBlockedBackgroundImage": "radial-gradient(circle at 20% 50%, rgba(251, 146, 60, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.1) 0%, transparent 50%)",
+      "ageBlockedCardBackground": "linear-gradient(135deg, rgba(120, 53, 15, 0.4) 0%, rgba(120, 53, 15, 0.5) 100%)",
+      "ageBlockedBorderColor": "rgba(251, 146, 60, 0.3)",
+      "ageBlockedIconBackground": "linear-gradient(135deg, rgba(251, 146, 60, 0.2) 0%, rgba(249, 115, 22, 0.2) 100%)",
+      "ageBlockedIconBorder": "rgba(251, 146, 60, 0.5)",
+      "ageBlockedH1Gradient": "linear-gradient(135deg, #fcd34d 0%, #fb923c 50%, #f97316 100%)",
+      "ageBlockedTextColor": "#fde68a",
+    
+      "ageBlockedRequirementsBackground": "rgba(0, 0, 0, 0.4)",
+      "ageBlockedRequirementsRadius": "16px",
+      "ageBlockedRequirementsPadding": "24px",
+      "ageBlockedRequirementsBorder": "rgba(251, 146, 60, 0.3)",
+      "ageBlockedRequirementsTitle": "#fcd34d",
+      "ageBlockedRequirementItemPadding": "12px 16px",
+      "ageBlockedRequirementItemBackground": "rgba(251, 146, 60, 0.15)",
+      "ageBlockedRequirementItemRadius": "10px",
+      "ageBlockedRequirementItemBorder": "#fb923c",
+      "ageBlockedRequirementItemColor": "#fcd34d",
+
+      "emailNotVerifiedBodyBackground": "#0a0e27",
+      "emailNotVerifiedBackgroundImage": "radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%)",
+      "emailNotVerifiedCardBackground": "linear-gradient(135deg, rgba(30, 58, 138, 0.4) 0%, rgba(30, 58, 138, 0.5) 100%)",
+      "emailNotVerifiedBorderColor": "rgba(59, 130, 246, 0.3)",
+      "emailNotVerifiedIconBackground": "linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.2) 100%)",
+      "emailNotVerifiedIconBorder": "rgba(59, 130, 246, 0.5)",
+      "emailNotVerifiedH1Gradient": "linear-gradient(135deg, #93c5fd 0%, #3b82f6 50%, #2563eb 100%)",
+      "emailNotVerifiedTextColor": "#dbeafe",
+      "emailNotVerifiedStepBackground": "rgba(59, 130, 246, 0.15)",
+      "emailNotVerifiedStepBorder": "#3b82f6",
+
+      "proxyBlockedBodyBackground": "#0a0e27",
+      "proxyBlockedBackgroundImage": "radial-gradient(circle at 20% 50%, rgba(245, 158, 11, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(217, 119, 6, 0.1) 0%, transparent 50%)",
+      "proxyBlockedCardBackground": "linear-gradient(135deg, rgba(120, 53, 15, 0.4) 0%, rgba(120, 53, 15, 0.5) 100%)",
+      "proxyBlockedBorderColor": "rgba(245, 158, 11, 0.3)",
+      "proxyBlockedIconBackground": "linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.2) 100%)",
+      "proxyBlockedIconBorder": "rgba(245, 158, 11, 0.5)",
+      "proxyBlockedH1Gradient": "linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%)",
+      "proxyBlockedTextColor": "#fef3c7"
+    },
+    "home": {
+      "pageTitle": "Discord Verification",
+      "icon": "🛡️",
+      "title": "Discord Verification",
+      "subtitle": "Secure your access",
+      "dataCollectionTitle": "👁️ What will be retrieved?",
+      "dataCollectionItems": [
+        "Your Discord username, ID, and avatar",
+        "Your account creation date and age",
+        "Your joined Discord servers (used only for blacklist checks)",
+        "Your Discord email (only used temporarily for verification, not stored)"
+      ],
+      "blacklistWarningTitle": "⚠️ Important Notice:",
+      "blacklistWarningText": "You must not be a member of the following servers:",
+      "formNoticeTitle": "Application Form",
+      "formNoticeText": "After OAuth2 verification, you will need to fill out an application form. Your application will be reviewed by our team.",
+      "privacyTitle": "🔒 Privacy",
+      "privacyText": "Your Discord information is used exclusively to verify your account. Some details (such as username or account age) may appear in internal Discord logs for moderation purposes, but no data is permanently stored or shared externally.",
+      "processTitle": "📋 Process",
+      "processSteps": [
+        "Click the verification button in Discord",
+        "You will be redirected here",
+        "Authorize access with Discord OAuth2",
+        "Your servers will be checked",
+        "Upon success, you automatically receive the role"
+      ]
+    },
+    "form": {
+      "pageTitle": "Verification Form",
+      "title": "📝 Verification Form",
+      "subtitle": "Please fill out the following information",
+      "infoNote": "ℹ️ Your application will be reviewed by our moderation team. You will be notified via DM once a decision is made.",
+      "submitButton": "✅ Submit Application",
+      "hints": {
+        "multiChoice": "💡 You can select multiple options",
+        "singleChoice": "⚪ Select one option"
+      },
+      "errorMessages": {
+        "sessionExpired": "⏱️ Session expired. Please restart the verification process.",
+        "submissionInProgress": "⚠️ You already have a submission in progress. Please wait a moment.",
+        "alreadyPending": "📋 You already have a pending application under review.",
+        "fieldRequired": "❌ Field \"{label}\" is required.",
+        "fileRequired": "📎 File upload for \"{label}\" is required.",
+        "tooManyFiles": "📁 Too many files for \"{label}\". Maximum {max} allowed.",
+        "fileTooLarge": "📏 File \"{filename}\" exceeds maximum size of {maxSize}MB",
+        "generalError": "⚠️ An error occurred while submitting your application. Please try again."
+      }
+    },
+    "formSubmitted": {
+      "pageTitle": "Application Submitted",
+      "icon": "📤",
+      "title": "Application Submitted!",
+      "message": "Your application has been submitted successfully and is now under review.",
+      "reviewMessage": "You will receive a DM notification once your application has been reviewed.",
+      "closeWindow": "You can close this window now."
+    },
+    "success": {
+      "pageTitle": "Verification Successful",
+      "icon": "✅",
+      "title": "Verification Successful!",
+      "message": "You have been successfully verified and now have access to the server.",
+      "returnMessage": "Return to Discord to continue.",
+      "closeWindow": "You can close this window now."
+    },
+    "blocked": {
+      "pageTitle": "Verification Blocked",
+      "icon": "🚫",
+      "title": "Verification Blocked",
+      "message": "You cannot verify due to the following reason(s):",
+      "retryMessage": "Please resolve these issues to complete verification. Leave banned servers or contact support if you believe this is an error.",
+      
+      "userBlacklist": {
+        "title": "🚫 User Blacklisted",
+        "messagePrefix": "Reason: "
+      },
+      
+      "guildBlacklist": {
+        "title": "⛔ Blacklisted Servers",
+        "subtitle": "You are a member of the following banned servers:",
+        "itemPrefix": "🚫 "
+      },
+      
+      "keywordBlacklist": {
+        "title": "🔍 Banned Keywords Detected",
+        "subtitle": "Your server memberships contain banned keywords:",
+        "foundInText": "found in server:",
+        "itemFormat": "\"{keyword}\" {foundInText} {serverName}"
+      }
+    },
+    "ageBlocked": {
+      "pageTitle": "Account Too Young - Verification",
+      "icon": "⏳",
+      "title": "⏰ Account Too Young",
+      "subtitle": "Your Discord account does not yet meet the minimum requirements for verification on this server.",
+      "requirementsTitle": "📊 Age Requirements",
+      "accountAgeLabel": "📊 Your Account Age",
+      "requiredLabel": "✅ Required",
+      "remainingLabel": "⏰ Time Remaining",
+      "canVerifyLabel": "📅 Can Verify After",
+      "infoMessageTitle": "ℹ️ Why does this restriction exist?",
+      "infoMessageText": "This security measure helps us protect the server from spam and abuse. Please try again once your account reaches the required minimum age.",
+      "daysSingular": "day",
+      "daysPlural": "days"
+    },
+    "emailNotVerified": {
+      "pageTitle": "Email Not Verified - Verification",
+      "icon": "📧",
+      "title": "📧 Email Not Verified",
+      "subtitle": "Your Discord account email must be verified to access this server.",
+      "requirementsTitle": "📋 Verification Requirements",
+      "currentStatusIcon": "❌",
+      "currentStatusLabel": "Current Status:",
+      "currentStatusText": "Email Not Verified",
+      "requiredIcon": "✅",
+      "requiredLabel": "Required:",
+      "requiredText": "Verified Discord Email",
+      "howToFixTitle": "🔧 How to verify your email:",
+      "steps": [
+        "Open Discord and go to User Settings",
+        "Navigate to \"My Account\"",
+        "Check if your email is verified (green checkmark)",
+        "If not verified, click \"Resend Verification Email\"",
+        "Check your inbox and click the verification link",
+        "Return here and try verification again"
+      ],
+      "whyRequiredTitle": "💡 Why is this required?",
+      "whyRequiredText": "Email verification helps us protect the server from spam accounts and ensures all members have valid contact information."
+    },
+    "proxyBlocked": {
+      "pageTitle": "VPN/Proxy Detected",
+      "icon": "🛡️",
+      "title": "🚫 VPN/Proxy Detected",
+      "description": "You cannot verify while using a VPN, Proxy, or Tor network.",
+      "detectionTitle": "🔍 Detection Details",
+      "solutionTitle": "✅ How to fix this:",
+      "solution": "Please disconnect from your VPN/Proxy and try again.",
+      "contact": "If you believe this is an error, please contact a moderator.",
+      "detectionLabels": {
+        "type": "Type:",
+        "location": "Location:",
+        "isp": "ISP:"
+      }
+    },
+    "notFound": {
+      "pageTitle": "404 - Page Not Found",
+      "icon": "🔍",
+      "errorCode": "404",
+      "title": "Page Not Found",
+      "message": "The page you are looking for does not exist or has been moved.",
+      "buttonText": "🏠 Go to Homepage",
+      "suggestionsTitle": "💡 What you can do:",
+      "suggestions": [
+        "✓ Check if the URL is correct",
+        "✓ Return to the homepage",
+        "✓ Contact support if you think this is an error"
+      ]
+    },
+    "error": {
+      "pageTitle": "Error",
+      "icon": "⚠️",
+      "title": "Error",
+      "invalidLink": "Invalid verification link",
+      "verificationFailed": "Verification failed",
+      "generalError": "An error occurred"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ps-discord_verification-bot",
+  "version": "2.1.0",
+  "description": "dsc.gg/purpleservice",
+  "main": "bot.js",
+  "type": "module",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "verification",
+    "oauth2",
+    "license"
+  ],
+  "author": "Purple Service Gigantoxx",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "multer": "^2.0.2",
+    "node-fetch": "^3.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://dsc.gg/purpleservice"
+}
